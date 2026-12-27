@@ -15,12 +15,14 @@ import MetricsCard from "../../../components/MetricsCard";
 import styles from "./Home.module.css";
 import { useHistory } from "react-router-dom/cjs/react-router-dom.min";
 import { AuthContext } from "../../../providers/AuthProvider";
+import { BusinessContext } from "../../../providers/BusinessProvider";
 import { db } from "../../../firebase";
 import { collection, query, where, getDocs, orderBy } from "firebase/firestore";
 
 function Home() {
   const history = useHistory();
   const { user } = useContext(AuthContext);
+  const { business } = useContext(BusinessContext);
   const [showMonthPicker, setShowMonthPicker] = useState(false);
   const [selectedMonth, setSelectedMonth] = useState(moment().format("MMMM"));
   const [copied, setCopied] = useState(false);
@@ -193,7 +195,7 @@ function Home() {
             mainText={[
               "Good Day,",
               <br key="break" />,
-              " Hair Comes Trouble! 👋🏾",
+              business?.businessName ? ` ${business.businessName}! 👋🏾` : " 👋🏾",
             ]}
             marginTop="0px"
           />
@@ -218,14 +220,19 @@ function Home() {
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                style={{ color: "#007AFF", textDecoration: "none" }}
+                style={{
+                  color: "#007AFF",
+                  textDecoration: "none",
+                  minWidth: 0,
+                  overflowWrap: "anywhere",
+                }}
               >
                 https://book-aphropay.web.app/
                 {localStorage.getItem("businessId")}
               </a>
               <IonIcon
                 icon={copyOutline}
-                style={{ cursor: "pointer", color: "#007AFF" }}
+                style={{ cursor: "pointer", color: "#007AFF", flexShrink: 0 }}
                 onClick={handleCopyClick}
               />
               {copied && (
